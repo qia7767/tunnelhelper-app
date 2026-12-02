@@ -1,30 +1,36 @@
-# Tunnel Helper
-
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="Tunnel Helper icon" width="160">
+  <img src="src-tauri/icons/icon.png" alt="Tunnel Helper logo" width="128">
 </p>
 
-Tunnel Helper provides a portable Windows desktop app and an experimental headless Linux web service for managing SSH tunnels, SSH keys, connection profiles, and OpenSSH config snippets.
+<h1 align="center">Tunnel Helper</h1>
 
-它的目标是把零散的 SSH 命令、密钥文件和连接配置收进一个清晰的可视化流程里，降低重复操作和配置出错的概率。
-
-## 界面预览
-
-### 连接配置与隧道控制
+<p align="center">便携式 SSH 隧道与密钥管理工具<br>Portable SSH tunnel and key management</p>
 
 <p align="center">
-  <img src="fig/tunnel-control.png" alt="Tunnel Helper connection and tunnel controls" width="960">
+  <a href="https://github.com/qia7767/tunnelhelper-app/releases/latest"><img src="https://img.shields.io/github/v/release/qia7767/tunnelhelper-app?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-5264a5" alt="Windows and Linux">
 </p>
-
-### 连接状态管理
 
 <p align="center">
-  <img src="fig/connections.png" alt="Tunnel Helper active connections" width="960">
+  <a href="https://github.com/qia7767/tunnelhelper-app/releases/latest">下载 / Download</a> ·
+  <a href="#主要功能">功能 / Features</a> ·
+  <a href="#基本使用流程">使用 / Getting started</a> ·
+  <a href="#开发">源码构建 / Build</a> ·
+  <a href="#安全提醒">安全 / Security</a>
 </p>
+
+<p align="center">
+  <img src="fig/tunnel-control.png" alt="Tunnel Helper connection configuration and tunnel controls" width="960">
+</p>
+
+<p align="center">配置 SSH 隧道 · 管理密钥与档案 · 查看连接状态</p>
+
+## 项目背景
 
 这个项目最初来自一个很具体的校园网络场景：学校内网访问需要通过腾讯 iOA/VPN 客户端完成。它可以让机器接入校园网络并访问学校服务器，但这类客户端对个人主力系统来说侵入性较强，可能修改系统设置、网络策略或安全配置，因此并不一定适合直接安装在本机。
 
-一个更可控的做法是：准备一台 Windows 虚拟机，把 iOA/VPN 安装在虚拟机中，让虚拟机负责接入校园网络；然后在虚拟机里运行 Tunnel Helper，建立到学校服务器的 SSH 隧道，并放行虚拟机防火墙中的本地监听端口。这样，与该虚拟机处在同一局域网的主机或设备，就可以通过这个隧道访问学校服务器，同时把 iOA/VPN 与个人主力系统做物理和系统层面的隔离。
+一个更可控的做法是：准备一台 Windows 虚拟机，把 iOA/VPN 安装在虚拟机中，让虚拟机负责接入校园网络；然后在虚拟机里运行 Tunnel Helper，建立到学校服务器的 SSH 隧道，并放行虚拟机防火墙中的本地监听端口。这样，与该虚拟机处在同一局域网的主机或设备，就可以通过这个隧道访问学校服务器，同时借助虚拟机隔离 iOA/VPN 对主力系统的直接修改。
 
 虽然项目背景来自 iOA/VPN 场景，但 Tunnel Helper 本身不是 iOA 专用工具。它更准确的定位是一个通用 SSH tunnel helper，适合需要用 SSH 本地端口转发访问远端服务、跳板机、虚拟机或内网机器的用户。
 
@@ -50,6 +56,16 @@ Tunnel Helper 不适合这些场景：
 
 使用本工具前，请确认你的网络访问方式符合所在组织的安全、合规和授权要求。
 
+## 版本选择
+
+| 版本 | 使用方式 |
+| --- | --- |
+| Windows 桌面便携版 | 运行 EXE，通过桌面界面管理隧道。 |
+| Windows 网页便携版（实验版） | 运行服务，通过浏览器管理；支持访问 Token 和系统托盘。 |
+| Linux 网页便携版 | 在 x86_64 Linux 上运行服务，通过浏览器管理；支持反向隧道。 |
+
+在 [Releases](https://github.com/qia7767/tunnelhelper-app/releases/latest) 下载对应文件。不同版本请放在独立目录，以便分别管理配置和密钥。
+
 ## 主要功能
 
 - 自动扫描程序相对目录和用户 `~/.ssh` 目录下的 SSH 密钥。
@@ -67,6 +83,12 @@ Tunnel Helper 不适合这些场景：
 - 写入或复制 OpenSSH `~/.ssh/config` 配置。
 - 生成 SSH 密钥，并辅助安装公钥到 Linux 服务器。
 - 支持中文和英文界面。
+
+## 界面预览
+
+<p align="center">
+  <img src="fig/connections.png" alt="Tunnel Helper connection status and management" width="960">
+</p>
 
 ## Windows 便携目录
 
@@ -111,6 +133,9 @@ Tunnel Helper 可以生成 OpenSSH 配置片段，并写入用户目录下的：
 这个配置可被 OpenSSH、VS Code Remote SSH、JetBrains Gateway 等工具读取。写入前请确认别名、端口、用户名和密钥路径正确。
 
 ## 安全提醒
+
+Windows 网页版默认启用 Token；Linux 网页版默认不启用 Token。HTTP 不加密，网页服务可以管理连接与密钥，应限制访问范围，不要直接暴露到公网。
+
 
 不要提交这些本地文件到 GitHub：
 
@@ -162,10 +187,10 @@ npm run build
 .\build-release.ps1
 ```
 
-成功后，项目根目录会生成：
+成功后，桌面程序生成在：
 
 ```text
-tunnel-helper.exe
+dist/portable/build-latest/windows-desktop/tunnel-helper.exe
 ```
 
 ### Linux 无界面版本
@@ -175,7 +200,7 @@ Linux 服务端源码位于 `linux-server/`，与 Windows Tauri 后端独立编�
 从 Release 下载 Linux 压缩包后解压并运行：
 
 ```bash
-tar -xzf tunnel-helper-linux-x86_64.tar.gz
+tar -xzf tunnel-helper-linux-x86_64-portable.tar.gz
 ./tunnel-helper
 ```
 
@@ -187,7 +212,7 @@ tar -xzf tunnel-helper-linux-x86_64.tar.gz
 cd linux-server
 sh build-portable.sh
 mkdir portable
-tar -xzf dist/tunnel-helper-linux-x86_64.tar.gz -C portable
+tar -xzf ../dist/portable/build-latest/linux-web/tunnel-helper-linux-x86_64.tar.gz -C portable
 ./portable/tunnel-helper
 ```
 
