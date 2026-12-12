@@ -4,8 +4,6 @@
 
 <h1 align="center">Tunnel Helper</h1>
 
----
-
 <p align="center"><strong>轻松管理 SSH 隧道、密钥与连接档案</strong><br>Portable SSH tunnel and key management</p>
 
 <p align="center">
