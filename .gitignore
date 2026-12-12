@@ -4,6 +4,7 @@ src-tauri/target/
 dist/
 linux-server/target/
 .dev-data/
+.tools/
 
 # Local portable build artifacts
 tunnel-helper.exe

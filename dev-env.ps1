@@ -1,5 +1,8 @@
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$ProjectRoot = Split-Path -Parent $Root
+$ProjectRoot = $Root
+if (-not (Test-Path -LiteralPath (Join-Path $ProjectRoot ".tools"))) {
+    $ProjectRoot = Split-Path -Parent $Root
+}
 $NodeDir = Join-Path $ProjectRoot ".tools\node-v22.18.0-win-x64"
 $CargoHome = Join-Path $ProjectRoot ".tools\cargo"
 $RustupHome = Join-Path $ProjectRoot ".tools\rustup"
